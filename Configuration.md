@@ -20,10 +20,10 @@ global-enabled: true
 # Ticket mode: plugin | forced | both (recommended)
 #   plugin  → addPluginChunkTicket()  (TicketType.PLUGIN,  Level 31)
 #   forced  → setChunkForceLoaded()   (TicketType.FORCED,  Level 31)
-#   both    → both tickets applied — most reliable for mob farms
+#   both    → both tickets applied - most reliable for mob farms
 ticket-mode: both
 
-# Managed automatically — only edit while the server is stopped
+# Managed automatically - only edit while the server is stopped
 chunks: []
 ```
 
@@ -39,7 +39,7 @@ chunks: []
 | Default | `true` |
 | Command | `/ct on` / `/ct off` |
 
-Controls whether ChunkTicker is active at all. When `false`, no chunk tickets are applied and existing tickets are removed. The `chunks` list is not affected — switching back to `true` (or running `/ct on`) restores all tickets.
+Controls whether ChunkTicker is active at all. When `false`, no chunk tickets are applied and existing tickets are removed. The `chunks` list is not affected - switching back to `true` (or running `/ct on`) restores all tickets.
 
 This value is automatically updated when you run `/ct on` or `/ct off`.
 

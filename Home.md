@@ -6,7 +6,7 @@ Welcome to the **ChunkTicker** wiki. Use the sidebar to navigate between pages.
 
 ## What is ChunkTicker?
 
-ChunkTicker is a lightweight [Paper](https://papermc.io/) plugin that keeps selected chunks permanently loaded and **fully entity-ticking** (Level 31) — even when no players are online.
+ChunkTicker is a lightweight [Paper](https://papermc.io/) plugin that keeps selected chunks permanently loaded and **fully entity-ticking** (Level 31) - even when no players are online.
 
 This means:
 - Mob farms keep producing (creepers, hoglins, iron golems, etc.)
@@ -22,7 +22,7 @@ This means:
 2. Start (or restart) the server
 3. Stand in the chunk you want to keep loaded
 4. Run `/ct set`
-5. Done — the chunk will now tick permanently
+5. Done - the chunk will now tick permanently
 
 ---
 

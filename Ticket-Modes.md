@@ -26,7 +26,7 @@ ChunkTicker always targets **Level 31** (entity ticking). This is the same level
 Uses Paper's `World.addPluginChunkTicket()` API. This registers a `PLUGIN`-type ticket at level 31.
 
 - Permanent until explicitly removed
-- Tracked per plugin — cleanly removed when the plugin is disabled
+- Tracked per plugin - cleanly removed when the plugin is disabled
 - Fully eligible for mob spawning in Paper 1.21.x
 
 ### `forced` (TicketType.FORCED)
@@ -41,7 +41,7 @@ Uses Minecraft's `World.setChunkForceLoaded(true)` API. This registers a `FORCED
 
 Applies both `PLUGIN` and `FORCED` tickets to every registered chunk.
 
-- Most aggressive — the chunk is registered in both systems
+- Most aggressive - the chunk is registered in both systems
 - Ensures the chunk stays loaded even if one system has an edge case
 - Safest choice for mob-farm servers
 
@@ -51,7 +51,7 @@ Applies both `PLUGIN` and `FORCED` tickets to every registered chunk.
 
 `TicketType.UNKNOWN` is a vanilla Minecraft ticket type with `timeout = 1 tick`. It expires after a single server tick and is intended for short-lived internal operations (e.g. temporarily loading a chunk during a portal search). Using it for persistent loading would require re-applying it every tick, which is expensive and fragile.
 
-ChunkTicker uses `PLUGIN` and `FORCED` — both permanent — instead.
+ChunkTicker uses `PLUGIN` and `FORCED` - both permanent - instead.
 
 ---
 

@@ -8,10 +8,10 @@
 
 1. **Is ChunkTicker active?** Run `/ct status`. It should say `AKTIV`.
 2. **Is the chunk actually registered?** Run `/ct list` and verify the chunk coordinates.
-3. **Mob cap** — if you have many chunks loaded, the global mob cap is distributed across all of them. Fewer total loaded chunks = more mobs per chunk. Try reducing the number of registered chunks.
-4. **Gamerules** — make sure `doMobSpawning` is `true` (`/gamerule doMobSpawning true`).
-5. **Light level** — hostile mobs only spawn in darkness (light level ≤ 0). Make sure your farm is dark enough.
-6. **Biome** — some mobs are biome-specific (hoglins spawn only in Crimson Forest, etc.).
+3. **Mob cap** - if you have many chunks loaded, the global mob cap is distributed across all of them. Fewer total loaded chunks = more mobs per chunk. Try reducing the number of registered chunks.
+4. **Gamerules** - make sure `doMobSpawning` is `true` (`/gamerule doMobSpawning true`).
+5. **Light level** - hostile mobs only spawn in darkness (light level ≤ 0). Make sure your farm is dark enough.
+6. **Biome** - some mobs are biome-specific (hoglins spawn only in Crimson Forest, etc.).
 
 ---
 
@@ -21,7 +21,7 @@ Iron golem spawning depends on villager mechanics, not normal mob spawning:
 
 - Villagers must be in the same entity-ticking chunk → ✅ ChunkTicker ensures this
 - At least **10 villagers** must be panicking (or the village must meet the bed/door threshold in older versions)
-- Villagers need to have **worked and slept** recently — this requires the chunk to have been ticking long enough after registration
+- Villagers need to have **worked and slept** recently - this requires the chunk to have been ticking long enough after registration
 
 If golems aren't spawning right after registering the chunk, wait a few in-game days. Villager state (sleep/work cycles) accumulates over time.
 
@@ -29,7 +29,7 @@ If golems aren't spawning right after registering the chunk, wait a few in-game 
 
 ### How many chunks can I register?
 
-There is no hard plugin limit. However, every entity-ticking chunk has a real performance cost — each loaded chunk runs entity AI, mob spawning checks, Redstone updates, etc. every server tick.
+There is no hard plugin limit. However, every entity-ticking chunk has a real performance cost - each loaded chunk runs entity AI, mob spawning checks, Redstone updates, etc. every server tick.
 
 As a rough guideline:
 - **1–10 chunks** → negligible impact
@@ -60,7 +60,7 @@ Yes. Stand in the Nether or End dimension and run `/ct set`. The world name (`wo
 
 ### The plugin says "NMS-Reflection fehlgeschlagen" in the console.
 
-This is not an error — it's an informational message that only appears in certain configurations. ChunkTicker still falls back to the Paper API and works correctly.
+This is not an error - it's an informational message that only appears in certain configurations. ChunkTicker still falls back to the Paper API and works correctly.
 
 ---
 

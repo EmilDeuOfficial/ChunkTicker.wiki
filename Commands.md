@@ -37,7 +37,7 @@ Registers the chunk you are currently standing in. If a `radius` is given, all c
 
 Chunks that are already registered are silently skipped. The chunk list is saved to `config.yml` immediately.
 
-> Maximum radius: **20** (41×41 = 1681 chunks). Use large values with caution — each loaded chunk has a small performance cost.
+> Maximum radius: **20** (41×41 = 1681 chunks). Use large values with caution - each loaded chunk has a small performance cost.
 
 ---
 
@@ -80,7 +80,7 @@ This setting is persisted in `config.yml` (`global-enabled: true`) and survives 
 
 ## `/ct off`
 
-Disables ChunkTicker globally. Removes all active tickets — chunks may unload naturally. The registered chunk list is **not** deleted; `/ct on` restores everything.
+Disables ChunkTicker globally. Removes all active tickets - chunks may unload naturally. The registered chunk list is **not** deleted; `/ct on` restores everything.
 
 This setting is persisted in `config.yml` (`global-enabled: false`).
 

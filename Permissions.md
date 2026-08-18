@@ -16,7 +16,7 @@ All ChunkTicker permissions default to **OP only**. Use a permissions plugin lik
 | `chunksticker.reload` | `/ct reload` | `op` |
 | `chunksticker.status` | `/ct status` | `op` |
 
-`chunksticker.admin` is a **parent permission** — granting it automatically grants all children.
+`chunksticker.admin` is a **parent permission** - granting it automatically grants all children.
 
 ---
 
