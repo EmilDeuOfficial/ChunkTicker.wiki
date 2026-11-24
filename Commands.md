@@ -3,104 +3,76 @@
 Main command: `/chunksticker`
 Alias: `/ct`
 
-All subcommands require the player to be in-game, except `/ct list`, `/ct status`, `/ct reload`, `/ct on` and `/ct off` which also work from the console.
-
----
+`/ct list`, `/ct status`, `/ct reload`, `/ct on` and `/ct off` work from the console. `/ct set` and `/ct delete` need a player, because they use the chunk you are standing in.
 
 ## Overview
 
 | Command | Permission | Description |
 |---|---|---|
-| `/ct set [radius]` | `chunksticker.set` | Register chunk(s) |
-| `/ct delete [radius]` | `chunksticker.delete` | Remove chunk(s) |
+| `/ct set [radius]` | `chunksticker.set` | Register chunks |
+| `/ct delete [radius]` | `chunksticker.delete` | Remove chunks |
 | `/ct list` | `chunksticker.list` | List all registered chunks |
 | `/ct on` | `chunksticker.toggle` | Enable ChunkTicker globally |
 | `/ct off` | `chunksticker.toggle` | Disable ChunkTicker globally |
-| `/ct reload` | `chunksticker.reload` | Reload config from disk |
-| `/ct status` | `chunksticker.status` | Show current state |
-
----
+| `/ct reload` | `chunksticker.reload` | Reload config and language file |
+| `/ct status` | `chunksticker.status` | Show the current state |
 
 ## `/ct set [radius]`
 
-Registers the chunk you are currently standing in. If a `radius` is given, all chunks in a square of `(radius*2+1)²` around you are registered as well.
-
-**Examples:**
+Registers the chunk you are standing in. With a radius, all chunks in a square of (radius * 2 + 1) x (radius * 2 + 1) around you are registered.
 
 ```
-/ct set          → registers the single chunk you're in
-/ct set 0        → same as above
-/ct set 1        → registers a 3×3 area (9 chunks)
-/ct set 2        → registers a 5×5 area (25 chunks)
-/ct set 5        → registers an 11×11 area (121 chunks)
+/ct set       registers the chunk you are in
+/ct set 0     same as above
+/ct set 1     registers a 3x3 area (9 chunks)
+/ct set 2     registers a 5x5 area (25 chunks)
+/ct set 5     registers an 11x11 area (121 chunks)
 ```
 
-Chunks that are already registered are silently skipped. The chunk list is saved to `config.yml` immediately.
-
-> Maximum radius: **20** (41×41 = 1681 chunks). Use large values with caution - each loaded chunk has a small performance cost.
-
----
+Chunks that are already registered are skipped. The chunk list is saved to `config.yml` immediately. The maximum radius is 20 (41x41 = 1681 chunks). Every loaded chunk costs server performance, so use large values with care.
 
 ## `/ct delete [radius]`
 
-Removes the chunk ticket(s) for the chunk(s) around you. Chunks not in the registered list are silently skipped. The chunk list is saved immediately.
-
-**Examples:**
+Removes the chunk tickets of the chunks around you. Chunks that are not registered are skipped, and the list is saved immediately.
 
 ```
-/ct delete       → removes just the chunk you're in
-/ct delete 1     → removes a 3×3 area
-/ct delete 5     → removes an 11×11 area
+/ct delete     removes the chunk you are in
+/ct delete 1   removes a 3x3 area
+/ct delete 5   removes an 11x11 area
 ```
-
----
 
 ## `/ct list`
 
-Prints all registered chunks to chat. Output format:
+Prints all registered chunks:
 
 ```
-[ChunkTicker] Registrierte Chunks (3):
-  Welt: world   X: 0   Z: 0
-  Welt: world   X: 1   Z: 0
-  Welt: world_nether   X: -5   Z: 12
+[ChunkTicker] Registered chunks (3):
+  World: world  X: 0  Z: 0
+  World: world  X: 1  Z: 0
+  World: world_nether  X: -5  Z: 12
 ```
 
-Coordinates are **chunk coordinates**, not block coordinates. To convert: `block X ÷ 16 = chunk X`.
-
----
+The coordinates are chunk coordinates, not block coordinates. Chunk X is the block X divided by 16, rounded down.
 
 ## `/ct on`
 
-Enables ChunkTicker globally. Applies tickets to all registered chunks immediately.
-
-This setting is persisted in `config.yml` (`global-enabled: true`) and survives server restarts.
-
----
+Enables ChunkTicker globally and applies tickets to all registered chunks at once. The setting is saved in `config.yml` (`global-enabled: true`) and survives restarts.
 
 ## `/ct off`
 
-Disables ChunkTicker globally. Removes all active tickets - chunks may unload naturally. The registered chunk list is **not** deleted; `/ct on` restores everything.
-
-This setting is persisted in `config.yml` (`global-enabled: false`).
-
----
+Disables ChunkTicker globally and removes all active tickets, so the chunks can unload. Mob spawning stops as well. The chunk list is not deleted, `/ct on` restores everything. The setting is saved in `config.yml` (`global-enabled: false`).
 
 ## `/ct reload`
 
-Removes all active tickets, re-reads `config.yml` from disk, then re-applies tickets for all listed chunks. Useful after manually editing the config.
-
-**When to use:** After adding or removing chunks directly in `config.yml` (only safe while the server is stopped, but reload will apply changes on a live server too).
-
----
+Removes all tickets, re-reads `config.yml` and the language file, then applies tickets again for every listed chunk. Changes to the `force-spawning` section need a server restart.
 
 ## `/ct status`
 
-Shows the current state of the plugin:
+Shows the current state:
 
 ```
-[ChunkTicker] Status: AKTIV
-[ChunkTicker] Registrierte Chunks: 5
-  world: 3 Chunk(s)
-  world_nether: 2 Chunk(s)
+[ChunkTicker] Status: ACTIVE
+[ChunkTicker] Registered chunks: 5
+  world: 3 chunk(s)
+  world_nether: 2 chunk(s)
 ```

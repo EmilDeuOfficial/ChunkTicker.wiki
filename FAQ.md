@@ -1,92 +1,49 @@
 # FAQ
 
----
+### Which Minecraft versions are supported?
 
-### Mobs aren't spawning in my registered chunks. What's wrong?
+Paper 26.1 to 26.3 with Java 25 (`ChunkTicker_x.x_26.x.jar`) and Paper 1.21 to 1.21.x with Java 21 (`ChunkTicker_x.x_1.21.x.jar`). Paper changed its version scheme with 26.1. The 26.x JAR declares `api-version: '26.1'` and was compiled against 26.1.2, the 1.21 JAR declares `api-version: '1.21'` and was compiled against 1.21.8. Both JARs have the same features, only the build target differs. Servers older than 1.21 are not supported.
 
-**Check these things in order:**
+### Mobs are not spawning in my registered chunks.
 
-1. **Is ChunkTicker active?** Run `/ct status`. It should say `AKTIV`.
-2. **Is the chunk actually registered?** Run `/ct list` and verify the chunk coordinates.
-3. **Mob cap** - if you have many chunks loaded, the global mob cap is distributed across all of them. Fewer total loaded chunks = more mobs per chunk. Try reducing the number of registered chunks.
-4. **Gamerules** - make sure `doMobSpawning` is `true` (`/gamerule doMobSpawning true`).
-5. **Light level** - hostile mobs only spawn in darkness (light level ≤ 0). Make sure your farm is dark enough.
-6. **Biome** - some mobs are biome-specific (hoglins spawn only in Crimson Forest, etc.).
+1. Run `/ct status`. It has to say `ACTIVE`.
+2. Run `/ct list` and check that the chunk is registered, in the right world.
+3. Check that `force-spawning.enabled` is `true`. The first spawns come after one `interval-ticks` cycle, 20 seconds by default.
+4. Check the `doMobSpawning` gamerule. Hostile mobs need darkness, and some mobs only spawn in certain biomes, for example hoglins in the Crimson Forest.
+5. Look at the console for a line starting with `NmsSpawner failed`. After that line the Bukkit fallback with its own caps is active, see [Mob-Spawning](Mob-Spawning).
 
----
+### Iron golems are not spawning in my farm.
 
-### Iron golems aren't spawning in my farm.
-
-Iron golem spawning depends on villager mechanics, not normal mob spawning:
-
-- Villagers must be in the same entity-ticking chunk → ✅ ChunkTicker ensures this
-- At least **10 villagers** must be panicking (or the village must meet the bed/door threshold in older versions)
-- Villagers need to have **worked and slept** recently - this requires the chunk to have been ticking long enough after registration
-
-If golems aren't spawning right after registering the chunk, wait a few in-game days. Villager state (sleep/work cycles) accumulates over time.
-
----
+Iron golem spawning depends on villager AI, not on the mob spawner. The villagers have to be in an entity ticking chunk, which ChunkTicker provides, and they need to work and sleep for a few in-game days after the chunk is registered.
 
 ### How many chunks can I register?
 
-There is no hard plugin limit. However, every entity-ticking chunk has a real performance cost - each loaded chunk runs entity AI, mob spawning checks, Redstone updates, etc. every server tick.
+The plugin has no hard limit, but every entity ticking chunk runs entity AI, spawn checks and Redstone every tick. As a rough guide, 1 to 10 chunks have a negligible effect, 10 to 50 chunks have a small effect that is worth watching in the TPS, and more than 50 chunks need strong hardware.
 
-As a rough guideline:
-- **1–10 chunks** → negligible impact
-- **10–50 chunks** → small impact, monitor TPS
-- **50+ chunks** → significant impact, only use if hardware allows
+### What happens to the chunks when the server stops?
 
-Use `/ct status` to see how many chunks are currently active.
-
----
-
-### What happens to registered chunks when the server stops?
-
-When the server stops, ChunkTicker's `onDisable()` removes all tickets cleanly. The chunk list in `config.yml` is **not** deleted. When the server starts again, tickets are re-applied automatically (if `global-enabled: true`).
-
----
+All tickets are removed on shutdown. The chunk list stays in `config.yml` and the tickets are applied again on the next start, if `global-enabled` is `true`.
 
 ### What happens when I run `/ct off`?
 
-All active chunk tickets are removed immediately. Chunks may unload naturally after that. The `chunks` list in `config.yml` is **preserved**. Running `/ct on` (or restarting with `global-enabled: true`) restores everything.
+All tickets are removed at once, the chunks can unload and no mobs are spawned. The chunk list is kept. `/ct on` restores everything.
 
----
+### Can I register chunks in the Nether or the End?
 
-### Can I register chunks in the Nether or The End?
+Yes. Stand in that dimension and run `/ct set`. The world name is saved with the chunk.
 
-Yes. Stand in the Nether or End dimension and run `/ct set`. The world name (`world_nether`, `world_the_end`, or your custom world name) is saved automatically.
+### Does it work with Purpur or Pufferfish?
 
----
+They are Paper forks and should work, but only Paper is tested.
 
-### The plugin says "NMS-Reflection fehlgeschlagen" in the console.
+### Does it work with Folia?
 
-This is not an error - it's an informational message that only appears in certain configurations. ChunkTicker still falls back to the Paper API and works correctly.
+No. Folia has a different threading and chunk loading model that is incompatible with the Paper chunk ticket API.
 
----
+### The TPS dropped after registering chunks.
 
-### Does this work with Purpur or Pufferfish?
-
-Yes. Both are Paper forks that preserve the Paper API. ChunkTicker has been tested to load correctly on these platforms.
-
----
-
-### Does this work with Folia?
-
-No. Folia uses a completely different threading and chunk loading model that is incompatible with Paper's chunk ticket API.
-
----
-
-### The server TPS dropped after registering chunks.
-
-Each registered chunk adds CPU load because entities tick every server tick in those chunks. Possible solutions:
-
-- Reduce the number of registered chunks
-- Reduce the radius when using `/ct set [radius]`
-- Use `/ct off` to temporarily pause all tickets
-- Upgrade your server hardware or reduce other plugins' load
-
----
+Every registered chunk adds load. Reduce the number of chunks or the radius, raise `force-spawning.interval-ticks`, or run `/ct off` to pause everything for a test.
 
 ### Can I edit `config.yml` while the server is running?
 
-Yes, but you must run `/ct reload` afterwards for the changes to take effect. For safety, it is recommended to only manually edit `config.yml` while the server is **stopped**.
+Yes, then run `/ct reload`. Edit the `chunks` list only while the server is stopped. Changes to the `force-spawning` section need a restart.
